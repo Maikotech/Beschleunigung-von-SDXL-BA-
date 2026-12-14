@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="refresh" content="5">
+  <title>SQLite Application Logs</title>
+  <style>
+    body { margin: 0; font-family: sans-serif; background: #111827; color: #e5e7eb; }
+    main { padding: 24px; }
+    h1 { margin-top: 0; }
+    form { margin-bottom: 16px; }
+    input { width: 70px; padding: 6px; }
+    button { padding: 6px 10px; }
+    table { width: 100%; border-collapse: collapse; background: #1f2937; }
+    th, td { border: 1px solid #374151; padding: 8px; text-align: left; vertical-align: top; }
+    th { background: #374151; }
+    .level-ERROR, .level-CRITICAL { color: #f87171; font-weight: bold; }
+    .level-WARNING { color: #fbbf24; font-weight: bold; }
+    .level-INFO { color: #60a5fa; }
+    pre { white-space: pre-wrap; margin: 0; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Application Logs</h1>
+    <form method="get">
+      <label for="limit">Anzahl Einträge:</label>
+      <input id="limit" name="limit" type="number" min="1" max="1000" value="{{ limit }}">
+      <button type="submit">Aktualisieren</button>
+    </form>
+    <p><a href="{{ url_for('export_logs') }}">Alle Einträge als CSV herunterladen</a></p>
+
+    <table>
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Zeitstempel</th>
+          <th>Level</th>
+          <th>Pfad</th>
+          <th>IP</th>
+          <th>Nachricht</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for log in logs %}
+        <tr>
+          <td>{{ log["id"] }}</td>
+          <td>{{ log["timestamp"] }}</td>
+          <td class="level-{{ log["level"] }}">{{ log["level"] }}</td>
+          <td>{{ log["path"] or "-" }}</td>
+          <td>{{ log["ip"] or "-" }}</td>
+          <td><pre>{{ log["message"] }}</pre></td>
+        </tr>
+        {% else %}
+        <tr><td colspan="6">Keine Logeinträge vorhanden.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </main>
+</body>
+</html>
