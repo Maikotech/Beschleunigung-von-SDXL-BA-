@@ -1,0 +1,26 @@
+# Gemeinsame Python-Abhaengigkeiten fuer ControlNet/SDXL, Flask und Bildverarbeitung.
+# NumPy 1.x wird fuer Kompatibilitaet mit dem klassischen BasicSR/Real-ESRGAN-Stack fixiert.
+numpy==1.26.4
+opencv-python-headless==4.10.0.84
+Pillow==10.4.0
+
+# Web/API und Kommunikation
+Flask==3.1.0
+requests==2.32.3
+
+# SDXL / ControlNet
+# torch und torchvision kommen aus dem NVIDIA-Jetson-Basisimage.
+diffusers==0.32.2
+transformers==4.48.3
+accelerate==1.2.1
+safetensors==0.5.2
+
+# Real-ESRGAN / BasicSR Laufzeitabhaengigkeiten
+scipy==1.15.1
+scikit-image==0.25.2
+addict==2.4.0
+future==1.0.0
+lmdb==1.5.1
+PyYAML==6.0.2
+tqdm==4.67.1
+yapf==0.43.0

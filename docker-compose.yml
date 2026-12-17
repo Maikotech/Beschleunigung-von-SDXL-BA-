@@ -1,0 +1,30 @@
+services:
+  jetson:
+    container_name: ba-jetson
+    image: ba-jetson:local
+    build:
+      context: .
+      dockerfile: Dockerfile
+      args:
+        JETSON_BASE_IMAGE: ${JETSON_BASE_IMAGE:-nvcr.io/nvidia/pytorch:25.06-py3-igpu}
+    runtime: nvidia
+    network_mode: host
+    init: true
+    restart: unless-stopped
+    stdin_open: true
+    tty: true
+    environment:
+      NVIDIA_VISIBLE_DEVICES: all
+      NVIDIA_DRIVER_CAPABILITIES: all
+      PYTHONUNBUFFERED: "1"
+      HF_HOME: /app/models/huggingface
+      HUGGINGFACE_HUB_CACHE: /app/models/huggingface/hub
+      TORCH_HOME: /app/models/torch
+    volumes:
+      - ./scripts:/app/scripts
+      - ./models:/app/models
+      - ./data:/app/data
+      - ./outputs:/app/outputs
+      - ./logs:/app/logs
+    working_dir: /app
+    command: ["bash", "-lc", "sleep infinity"]
